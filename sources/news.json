@@ -1,0 +1,104 @@
+{
+  "category": "news",
+  "sources": [
+    {
+      "id": "economist",
+      "name": "The Economist excess deaths model",
+      "publisher": "The Economist",
+      "covers": "Global excess deaths since 2020",
+      "docs": "https://github.com/TheEconomist/covid-19-the-economist-global-excess-deaths-model",
+      "access": "open",
+      "license": "MIT",
+      "endpoints": [
+        {
+          "id": "economist-world",
+          "url": "https://raw.githubusercontent.com/TheEconomist/covid-19-the-economist-global-excess-deaths-model/main/output-data/export_world_cumulative.csv",
+          "format": "csv",
+          "out": "news/economist-excess-world.csv"
+        },
+        {
+          "id": "economist-countries",
+          "url": "https://raw.githubusercontent.com/TheEconomist/covid-19-the-economist-global-excess-deaths-model/main/output-data/export_country_cumulative.csv",
+          "format": "csv",
+          "out": "news/economist-excess-countries.csv"
+        }
+      ]
+    },
+    {
+      "id": "nyt",
+      "name": "New York Times COVID-19 data",
+      "publisher": "The New York Times",
+      "covers": "United States, 2020-2023",
+      "docs": "https://github.com/nytimes/covid-19-data",
+      "access": "open",
+      "license": "Free for non-commercial use",
+      "endpoints": [
+        {
+          "id": "nyt-us",
+          "url": "https://raw.githubusercontent.com/nytimes/covid-19-data/master/us.csv",
+          "format": "csv",
+          "out": "news/nyt-covid-us.csv"
+        }
+      ]
+    },
+    {
+      "id": "wapo",
+      "name": "Washington Post fatal police shootings",
+      "publisher": "The Washington Post",
+      "covers": "United States, 2015-2024",
+      "docs": "https://github.com/washingtonpost/data-police-shootings",
+      "access": "open",
+      "license": "CC BY-NC-SA 4.0",
+      "endpoints": [
+        {
+          "id": "wapo-shootings",
+          "url": "https://raw.githubusercontent.com/washingtonpost/data-police-shootings/master/v2/fatal-police-shootings-data.csv",
+          "format": "csv",
+          "out": "news/wapo-police-shootings.csv"
+        }
+      ]
+    },
+    {
+      "id": "gdelt",
+      "name": "GDELT news monitoring",
+      "publisher": "GDELT Project",
+      "covers": "Worldwide online news, 2017+",
+      "docs": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+      "access": "open",
+      "apiBase": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "note": "Media attention, not deaths. Limited to one request per 5 seconds; not used by the site.",
+      "endpoints": []
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian Open Platform",
+      "publisher": "The Guardian",
+      "covers": "Articles since 1999",
+      "docs": "https://open-platform.theguardian.com/",
+      "access": "token",
+      "apiBase": "https://content.guardianapis.com/search",
+      "endpoints": []
+    },
+    {
+      "id": "nyt-api",
+      "name": "NYT Article Search and Archive APIs",
+      "publisher": "The New York Times",
+      "covers": "Articles since 1851",
+      "docs": "https://developer.nytimes.com/",
+      "access": "token",
+      "apiBase": "https://api.nytimes.com/svc/",
+      "endpoints": []
+    },
+    {
+      "id": "reliefweb",
+      "name": "ReliefWeb API",
+      "publisher": "UN OCHA",
+      "covers": "Crisis reports",
+      "docs": "https://apidoc.reliefweb.int/",
+      "access": "token",
+      "note": "Needs a pre-approved app name.",
+      "apiBase": "https://api.reliefweb.int/v2/",
+      "endpoints": []
+    }
+  ]
+}

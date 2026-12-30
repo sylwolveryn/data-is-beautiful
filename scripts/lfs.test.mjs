@@ -1,0 +1,2 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { isPointer } from './lib/lfs.mjs';
+test('tells LFS pointers from data', () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'dib-')), a = path.join(d, 'a'), b = path.join(d, 'b'); fs.writeFileSync(a, 'version https://git-lfs.github.com/spec/v1\noid sha256:0\nsize 5\n'); fs.writeFileSync(b, 'year,deaths\n'); assert.equal(isPointer(a), true); assert.equal(isPointer(b), false); fs.rmSync(d, { recursive: true }); });

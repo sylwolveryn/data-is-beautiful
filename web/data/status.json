@@ -1,0 +1,607 @@
+{
+ "checked": "2026-12-30T22:01:02.895Z",
+ "endpoints": [
+  {
+   "source": "ucdp",
+   "id": "owid-deaths-in-armed-conflicts",
+   "url": "https://ourworldindata.org/grapher/deaths-in-armed-conflicts.csv",
+   "status": 200,
+   "ms": 119
+  },
+  {
+   "source": "ucdp",
+   "id": "ucdp-organized-violence",
+   "url": "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip",
+   "status": 200,
+   "ms": 297
+  },
+  {
+   "source": "mars",
+   "id": "owid-deaths-in-wars-project-mars",
+   "url": "https://ourworldindata.org/grapher/deaths-in-wars-project-mars.csv",
+   "status": 200,
+   "ms": 302
+  },
+  {
+   "source": "gtd",
+   "id": "owid-terrorism-deaths",
+   "url": "https://ourworldindata.org/grapher/terrorism-deaths.csv",
+   "status": 200,
+   "ms": 327
+  },
+  {
+   "source": "cow",
+   "id": "owid-deaths-in-wars-correlates-of-war",
+   "url": "https://ourworldindata.org/grapher/deaths-in-wars-correlates-of-war.csv",
+   "status": 200,
+   "ms": 340
+  },
+  {
+   "source": "emdat",
+   "id": "owid-number-of-deaths-from-natural-disasters",
+   "url": "https://ourworldindata.org/grapher/number-of-deaths-from-natural-disasters.csv",
+   "status": 200,
+   "ms": 410
+  },
+  {
+   "source": "epic",
+   "id": "epic-graphql",
+   "url": "https://store.epicgames.com/graphql?query=%7BCatalog%7BsearchStore(count:1)%7Bpaging%7Btotal%7D%7D%7D%7D",
+   "status": 200,
+   "ms": 260
+  },
+  {
+   "source": "steam",
+   "id": "steam-games-csv",
+   "url": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/main/games.csv",
+   "status": 200,
+   "ms": 415
+  },
+  {
+   "source": "gog",
+   "id": "gog-catalog",
+   "url": "https://catalog.gog.com/v1/catalog?limit=1&countryCode=US&currencyCode=USD&locale=en-US",
+   "status": 200,
+   "ms": 385
+  },
+  {
+   "source": "ucdp",
+   "id": "owid-deaths-in-armed-conflicts-by-region",
+   "url": "https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-region.csv",
+   "status": 200,
+   "ms": 1211
+  },
+  {
+   "source": "wikipedia-games",
+   "id": "wiki-games",
+   "url": "https://en.wikipedia.org/w/api.php",
+   "status": 200,
+   "ms": 838
+  },
+  {
+   "source": "wiki-budgets",
+   "id": "wiki-List_of_best-selling_video_games",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_best-selling_video_games&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 509
+  },
+  {
+   "source": "wiki-budgets",
+   "id": "wiki-List_of_most_expensive_video_games_to_develop",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_most_expensive_video_games_to_develop&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 676
+  },
+  {
+   "source": "wiki-budgets",
+   "id": "wiki-List_of_best-selling_PC_games",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_best-selling_PC_games&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 715
+  },
+  {
+   "source": "data-settles-it",
+   "id": "zenodo-merged_35_games.csv",
+   "url": "https://zenodo.org/api/records/24463178/files/merged_35_games.csv/content",
+   "status": 200,
+   "ms": 256
+  },
+  {
+   "source": "data-settles-it",
+   "id": "zenodo-src_budgets.csv",
+   "url": "https://zenodo.org/api/records/24463178/files/src_budgets.csv/content",
+   "status": 200,
+   "ms": 212
+  },
+  {
+   "source": "data-settles-it",
+   "id": "zenodo-src_revenue_units.csv",
+   "url": "https://zenodo.org/api/records/24463178/files/src_revenue_units.csv/content",
+   "status": 200,
+   "ms": 203
+  },
+  {
+   "source": "data-settles-it",
+   "id": "zenodo-fx_annual_averages.csv",
+   "url": "https://zenodo.org/api/records/24463178/files/fx_annual_averages.csv/content",
+   "status": 200,
+   "ms": 200
+  },
+  {
+   "source": "data-settles-it",
+   "id": "zenodo-bls_cpi_u_annual_CUUR0000SA0.csv",
+   "url": "https://zenodo.org/api/records/24463178/files/bls_cpi_u_annual_CUUR0000SA0.csv/content",
+   "status": 200,
+   "ms": 205
+  },
+  {
+   "source": "wikipedia-indie",
+   "id": "wiki-indie",
+   "url": "https://en.wikipedia.org/w/api.php",
+   "status": 200,
+   "ms": 1203
+  },
+  {
+   "source": "wiki-budgets",
+   "id": "wiki-2022–2026_video_game_industry_layoffs",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2022%E2%80%932026_video_game_industry_layoffs&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 646
+  },
+  {
+   "source": "wikidata-games",
+   "id": "wikidata-units",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fg%20%3FgLabel%20%3Fn%20(YEAR(%3Fd)%20AS%20%3Fy)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP2664%20%3Fn.%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP577%20%3Fd%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+   "status": 200,
+   "ms": 2025
+  },
+  {
+   "source": "smithers",
+   "id": "industry-revenue",
+   "url": "https://www.visualcapitalist.com/video-game-industry-revenues-by-platform",
+   "status": 200,
+   "ms": 1956
+  },
+  {
+   "source": "wikidata-games",
+   "id": "wikidata-staff",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fd%20%3FdLabel%20%3Fn%20%3Ft%20WHERE%20%7B%20%3Fd%20wdt%3AP31%20wd%3AQ210167%3B%20p%3AP1128%20%3Fs.%20%3Fs%20ps%3AP1128%20%3Fn.%20OPTIONAL%20%7B%20%3Fs%20pq%3AP585%20%3Ft%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+   "status": 200,
+   "ms": 2139
+  },
+  {
+   "source": "kickstarter-games",
+   "id": "kickstarter-xlsx",
+   "url": "https://ictinstitute.nl/wp-content/uploads/2022/08/DataSet_Failure-Rate-Crowdfunded-Video-Projects.xlsx",
+   "status": 200,
+   "ms": 236
+  },
+  {
+   "source": "cdc-nchs",
+   "id": "cdc-bi63-dtpu",
+   "url": "https://data.cdc.gov/resource/bi63-dtpu.json?state=United States&$limit=5000",
+   "status": 200,
+   "ms": 970
+  },
+  {
+   "source": "eurostat",
+   "id": "eurostat-cod",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=EU27_2020&sex=T&age=TOTAL&unit=NR&resid=TOT_IN",
+   "status": 200,
+   "ms": 212
+  },
+  {
+   "source": "cdc-nchs",
+   "id": "cdc-6rkc-nb2q",
+   "url": "https://data.cdc.gov/resource/6rkc-nb2q.json?$limit=5000",
+   "status": 200,
+   "ms": 1242
+  },
+  {
+   "source": "cdc-nchs",
+   "id": "cdc-muzy-jte6",
+   "url": "https://data.cdc.gov/resource/muzy-jte6.json?jurisdiction_of_occurrence=United States&$limit=5000",
+   "status": 200,
+   "ms": 1192
+  },
+  {
+   "source": "eurostat",
+   "id": "eurostat-abortion",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fabort?lang=en",
+   "status": 200,
+   "ms": 210
+  },
+  {
+   "source": "hyde",
+   "id": "owid-population",
+   "url": "https://ourworldindata.org/grapher/population.csv",
+   "status": 200,
+   "ms": 271
+  },
+  {
+   "source": "hyde",
+   "id": "owid-life-expectancy",
+   "url": "https://ourworldindata.org/grapher/life-expectancy.csv",
+   "status": 200,
+   "ms": 282
+  },
+  {
+   "source": "japan-vs",
+   "id": "japan-causes-1899",
+   "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000014887859&fileKind=1",
+   "status": 200,
+   "ms": 1032
+  },
+  {
+   "source": "prb",
+   "id": "prb-article",
+   "url": "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
+   "status": 200,
+   "ms": 452
+  },
+  {
+   "source": "brecke",
+   "id": "owid-global-deaths-in-violent-political-conflicts-over-the-long-run",
+   "url": "https://ourworldindata.org/grapher/global-deaths-in-violent-political-conflicts-over-the-long-run.csv",
+   "status": 200,
+   "ms": 208
+  },
+  {
+   "source": "japan-vs",
+   "id": "japan-leading-causes",
+   "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000014887858&fileKind=1",
+   "status": 200,
+   "ms": 1420
+  },
+  {
+   "source": "marani",
+   "id": "marani-xlsx",
+   "url": "https://zenodo.org/api/records/7543747/files/Epidemics%20dataset%2021%20March%202021.xlsx/content",
+   "status": 200,
+   "ms": 212
+  },
+  {
+   "source": "gurven-kaplan",
+   "id": "gurven-pdf",
+   "url": "https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf",
+   "status": 200,
+   "ms": 807
+  },
+  {
+   "source": "wpf-famines",
+   "id": "owid-deaths-from-famines-by-region-and-year",
+   "url": "https://ourworldindata.org/grapher/deaths-from-famines-by-region-and-year.csv",
+   "status": 200,
+   "ms": 195
+  },
+  {
+   "source": "wpf-famines",
+   "id": "owid-famines-and-the-deaths-in-them",
+   "url": "https://ourworldindata.org/grapher/famines-and-the-deaths-in-them.csv",
+   "status": 200,
+   "ms": 223
+  },
+  {
+   "source": "brecke",
+   "id": "brecke-xlsx",
+   "url": "https://brecke.inta.gatech.edu/wp-content/uploads/sites/19/2018/09/Conflict-Catalog-18-vars.xlsx",
+   "status": 200,
+   "ms": 840
+  },
+  {
+   "source": "wpf-famines",
+   "id": "owid-deaths-from-famines-by-country-and-year",
+   "url": "https://ourworldindata.org/grapher/deaths-from-famines-by-country-and-year.csv",
+   "status": 200,
+   "ms": 247
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-mort_country_codes",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip",
+   "status": 200,
+   "ms": 362
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-mort_pop",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip",
+   "status": 200,
+   "ms": 73
+  },
+  {
+   "source": "who-ghe",
+   "id": "ghe-full",
+   "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$top=1",
+   "status": 200,
+   "ms": 457
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd07",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip",
+   "status": 200,
+   "ms": 118
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd08",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip",
+   "status": 200,
+   "ms": 161
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd09",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip",
+   "status": 200,
+   "ms": 110
+  },
+  {
+   "source": "london-bills",
+   "id": "bom-causes",
+   "url": "https://data.chnm.org/bom/causes?start-year=1665&end-year=1665&limit=1",
+   "status": 200,
+   "ms": 847
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part2",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip",
+   "status": 200,
+   "ms": 198
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part1",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip",
+   "status": 200,
+   "ms": 277
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part3",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip",
+   "status": 200,
+   "ms": 149
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part4",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip",
+   "status": 200,
+   "ms": 67
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part6",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip",
+   "status": 200,
+   "ms": 33
+  },
+  {
+   "source": "who-mdb",
+   "id": "whomd-morticd10_part5",
+   "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip",
+   "status": 200,
+   "ms": 88
+  },
+  {
+   "source": "un-wpp",
+   "id": "owid-births-and-deaths-projected-to-2100",
+   "url": "https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100.csv",
+   "status": 200,
+   "ms": 370
+  },
+  {
+   "source": "un-igme",
+   "id": "owid-number-of-neonatal-deaths-by-region",
+   "url": "https://ourworldindata.org/grapher/number-of-neonatal-deaths-by-region.csv",
+   "status": 200,
+   "ms": 435
+  },
+  {
+   "source": "un-igme",
+   "id": "owid-number-of-infant-deaths",
+   "url": "https://ourworldindata.org/grapher/number-of-infant-deaths.csv",
+   "status": 200,
+   "ms": 226
+  },
+  {
+   "source": "un-igme",
+   "id": "owid-number-of-under-five-deaths",
+   "url": "https://ourworldindata.org/grapher/number-of-under-five-deaths.csv",
+   "status": 200,
+   "ms": 242
+  },
+  {
+   "source": "un-igme",
+   "id": "owid-child-mortality",
+   "url": "https://ourworldindata.org/grapher/child-mortality.csv",
+   "status": 200,
+   "ms": 215
+  },
+  {
+   "source": "who-gho",
+   "id": "gho-death-indicators",
+   "url": "https://ghoapi.azureedge.net/api/Indicator?$filter=contains(IndicatorName,'deaths')",
+   "status": 200,
+   "ms": 1570
+  },
+  {
+   "source": "un-wpp",
+   "id": "un-indicators",
+   "url": "https://population.un.org/dataportalapi/api/v1/indicators?pageSize=100",
+   "status": 200,
+   "ms": 1564
+  },
+  {
+   "source": "un-mmeig",
+   "id": "owid-number-of-maternal-deaths-by-region",
+   "url": "https://ourworldindata.org/grapher/number-of-maternal-deaths-by-region.csv",
+   "status": 200,
+   "ms": 205
+  },
+  {
+   "source": "unaids",
+   "id": "owid-deaths-from-aids-un",
+   "url": "https://ourworldindata.org/grapher/deaths-from-aids-un.csv",
+   "status": 200,
+   "ms": 215
+  },
+  {
+   "source": "who-tb",
+   "id": "owid-tuberculosis-deaths-who",
+   "url": "https://ourworldindata.org/grapher/tuberculosis-deaths-who.csv",
+   "status": 200,
+   "ms": 267
+  },
+  {
+   "source": "unodc",
+   "id": "owid-homicides-unodc",
+   "url": "https://ourworldindata.org/grapher/homicides-unodc.csv",
+   "status": 200,
+   "ms": 257
+  },
+  {
+   "source": "world-bank",
+   "id": "wb-cdr",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.CDRT.IN?format=json&per_page=200",
+   "status": 200,
+   "ms": 158
+  },
+  {
+   "source": "world-bank",
+   "id": "wb-china-urban",
+   "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=200",
+   "status": 200,
+   "ms": 77
+  },
+  {
+   "source": "economist",
+   "id": "economist-world",
+   "url": "https://raw.githubusercontent.com/TheEconomist/covid-19-the-economist-global-excess-deaths-model/main/output-data/export_world_cumulative.csv",
+   "status": 200,
+   "ms": 264
+  },
+  {
+   "source": "nyt",
+   "id": "nyt-us",
+   "url": "https://raw.githubusercontent.com/nytimes/covid-19-data/master/us.csv",
+   "status": 200,
+   "ms": 243
+  },
+  {
+   "source": "wapo",
+   "id": "wapo-shootings",
+   "url": "https://raw.githubusercontent.com/washingtonpost/data-police-shootings/master/v2/fatal-police-shootings-data.csv",
+   "status": 200,
+   "ms": 365
+  },
+  {
+   "source": "guttmacher",
+   "id": "epmc-32710833",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32710833&resultType=core&format=json",
+   "status": 200,
+   "ms": 257
+  },
+  {
+   "source": "economist",
+   "id": "economist-countries",
+   "url": "https://raw.githubusercontent.com/TheEconomist/covid-19-the-economist-global-excess-deaths-model/main/output-data/export_country_cumulative.csv",
+   "status": 200,
+   "ms": 1353
+  },
+  {
+   "source": "guttmacher",
+   "id": "epmc-27179755",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27179755&resultType=core&format=json",
+   "status": 200,
+   "ms": 268
+  },
+  {
+   "source": "guttmacher",
+   "id": "epmc-17933648",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17933648&resultType=core&format=json",
+   "status": 200,
+   "ms": 81
+  },
+  {
+   "source": "johnston",
+   "id": "johnston-index",
+   "url": "https://www.johnstonsarchive.net/policy/abortion/index.html",
+   "status": 200,
+   "ms": 326
+  },
+  {
+   "source": "who-covid",
+   "id": "owid-cumulative-covid-deaths-region",
+   "url": "https://ourworldindata.org/grapher/cumulative-covid-deaths-region.csv",
+   "status": 200,
+   "ms": 2173
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-List_of_wars_by_death_toll",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_wars_by_death_toll&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 717
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-List_of_epidemics_and_pandemics",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_epidemics_and_pandemics&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 971
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-List_of_famines",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_famines&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 813
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-List_of_genocides",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_genocides&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 884
+  },
+  {
+   "source": "wikidata-games",
+   "id": "wikidata-genre-names",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fgenre%20%3FgenreLabel%20WHERE%20%7B%20%7B%20SELECT%20DISTINCT%20%3Fgenre%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP136%20%3Fgenre%20%7D%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+   "status": 200,
+   "ms": 16297
+  },
+  {
+   "source": "wikidata-games",
+   "id": "wikidata-genres",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fy%20%3Fgenre%20(COUNT(DISTINCT%20%3Fg)%20AS%20%3Fn)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP577%20%3Fd%3B%20wdt%3AP136%20%3Fgenre.%20BIND(YEAR(%3Fd)%20AS%20%3Fy)%20FILTER(%3Fy%20%3E%3D%201980)%20%7D%20GROUP%20BY%20%3Fy%20%3Fgenre",
+   "status": 200,
+   "ms": 18601
+  },
+  {
+   "source": "wikidata-games",
+   "id": "wikidata-solo",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fg%20%3FgLabel%20(MIN(YEAR(%3Fd))%20AS%20%3Fy)%20(GROUP_CONCAT(DISTINCT%20%3Fpl%3Bseparator%3D%22%7C%22)%20AS%20%3Fpeople)%20(COUNT(DISTINCT%20%3Fdev)%20AS%20%3Fdevs)%20(SAMPLE(%3Fst)%20AS%20%3Fsteam)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP178%20%3Fp.%20%3Fp%20wdt%3AP31%20wd%3AQ5.%20%3Fg%20wdt%3AP178%20%3Fdev.%20%3Fp%20rdfs%3Alabel%20%3Fpl.%20FILTER(LANG(%3Fpl)%3D%22en%22)%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP577%20%3Fd%20%7D%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP1733%20%3Fst%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%22.%20%7D%20%7D%20GROUP%20BY%20%3Fg%20%3FgLabel",
+   "status": 200,
+   "ms": 39108
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-World_War_I_casualties",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=World_War_I_casualties&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 44720
+  },
+  {
+   "source": "wikipedia",
+   "id": "wiki-World_War_II_casualties",
+   "url": "https://en.wikipedia.org/w/api.php?action=parse&page=World_War_II_casualties&prop=text&format=json&redirects=1",
+   "status": 200,
+   "ms": 45503
+  }
+ ]
+}

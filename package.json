@@ -1,0 +1,20 @@
+{
+  "name": "data-is-beautiful",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sources": "node scripts/make-sources.mjs",
+    "download": "node scripts/download.mjs",
+    "check": "node scripts/check-endpoints.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-games.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "start": "node scripts/serve.mjs",
+    "build:games": "node scripts/build-games.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "d3": "^7.9.2",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.4"
+  }
+}

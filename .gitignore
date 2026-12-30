@@ -1,0 +1,36 @@
+node_modules/
+.claude/
+data/cache/
+*.part
+*.part.*
+
+# Raw files whose source gives no licence to republish them. "npm run download" fetches them from the source.
+/data/raw/brecke/conflict-catalog.xlsx
+/data/raw/europepmc/bearak-2020.json
+/data/raw/europepmc/sedgh-2007.json
+/data/raw/europepmc/sedgh-2016.json
+/data/raw/games/epic.json
+/data/raw/games/gog.json
+/data/raw/games/industry-revenue.html
+/data/raw/games/kickstarter.xlsx
+/data/raw/johnston/
+/data/raw/london/
+/data/raw/owid/cumulative-covid-deaths-region.csv
+/data/raw/owid/deaths-from-aids-un.csv
+/data/raw/owid/deaths-from-famines-by-country-and-year.csv
+/data/raw/owid/deaths-from-famines-by-region-and-year.csv
+/data/raw/owid/deaths-in-wars-correlates-of-war.csv
+/data/raw/owid/deaths-in-wars-project-mars.csv
+/data/raw/owid/famines-and-the-deaths-in-them.csv
+/data/raw/owid/global-deaths-in-violent-political-conflicts-over-the-long-run.csv
+/data/raw/owid/homicides-unodc.csv
+/data/raw/owid/number-of-deaths-from-natural-disasters.csv
+/data/raw/owid/number-of-maternal-deaths-by-region.csv
+/data/raw/owid/terrorism-deaths.csv
+/data/raw/owid/tuberculosis-deaths-who.csv
+/data/raw/papers/gurven-kaplan-2007.pdf
+/data/raw/prb/ever-lived.html
+/data/raw/who/gho-death-indicators.json
+
+# Needs a personal login and may not be redistributed.
+/data/raw/ihme/

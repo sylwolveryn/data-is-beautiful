@@ -1,0 +1,288 @@
+{
+  "category": "games",
+  "sources": [
+    {
+      "id": "steam",
+      "name": "Steam Games Dataset",
+      "publisher": "Fronkon Games, from the Steam store API and SteamSpy",
+      "covers": "157,000 games on Steam: price, genre, developer, reviews, owner range",
+      "docs": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset",
+      "access": "open",
+      "license": "MIT",
+      "note": "Review counts are missing for most games released in 2025 and 2026.",
+      "adapter": "steam",
+      "endpoints": [
+        {
+          "id": "steam-games-csv",
+          "url": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/main/games.csv",
+          "format": "csv",
+          "out": "games/steam.csv"
+        }
+      ]
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games Store catalog",
+      "publisher": "Epic Games",
+      "covers": "About 8,000 base games: price, genre, developer",
+      "docs": "https://store.epicgames.com/",
+      "access": "open",
+      "note": "Undocumented store endpoint; it may change without warning. Epic publishes no sales figures.",
+      "adapter": "epic",
+      "endpoints": [
+        {
+          "id": "epic-graphql",
+          "url": "https://store.epicgames.com/graphql",
+          "format": "graphql",
+          "out": "games/epic.json"
+        }
+      ]
+    },
+    {
+      "id": "gog",
+      "name": "GOG catalog",
+      "publisher": "GOG",
+      "covers": "About 6,800 games with original release dates back to the 1980s",
+      "docs": "https://www.gog.com/",
+      "access": "open",
+      "note": "GOG publishes no sales figures.",
+      "adapter": "gog",
+      "endpoints": [
+        {
+          "id": "gog-catalog",
+          "url": "https://catalog.gog.com/v1/catalog",
+          "format": "json",
+          "out": "games/gog.json"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia-games",
+      "name": "Wikipedia video game articles",
+      "publisher": "Wikipedia contributors",
+      "covers": "Articles that mention budgets, team sizes or sales: genre, developer, year, and the sentences with the figures",
+      "docs": "https://en.wikipedia.org/wiki/Template:Infobox_video_game",
+      "access": "open",
+      "license": "CC BY-SA 4.0",
+      "note": "Figures are read from sentences by a script, so the sentence is shown next to each figure.",
+      "adapter": "wikipedia-games",
+      "endpoints": [
+        {
+          "id": "wiki-games",
+          "url": "https://en.wikipedia.org/w/api.php",
+          "format": "json",
+          "out": "games/wikipedia.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia-indie",
+      "name": "Wikipedia indie game articles",
+      "publisher": "Wikipedia contributors",
+      "covers": "About 2,600 articles in the category Indie games: developer, year, and the sentences on team, budget and sales",
+      "docs": "https://en.wikipedia.org/wiki/Category:Indie_games",
+      "access": "open",
+      "license": "CC BY-SA 4.0",
+      "adapter": "wikipedia-indie",
+      "endpoints": [
+        {
+          "id": "wiki-indie",
+          "url": "https://en.wikipedia.org/w/api.php",
+          "format": "json",
+          "out": "games/wikipedia-indie.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "small-games",
+      "name": "Small games, looked up by hand",
+      "publisher": "Developer interviews, postmortems and press",
+      "covers": "About 110 games by small teams: team size, budget and sales",
+      "docs": "https://www.gamedeveloper.com/",
+      "access": "open",
+      "note": "Kept in sources/small-games.json. Each figure on the page links to its own source. Tracker estimates are marked.",
+      "endpoints": []
+    },
+    {
+      "id": "wiki-budgets",
+      "name": "Wikipedia lists: costs, best-sellers, layoffs",
+      "publisher": "Wikipedia contributors",
+      "covers": "Most expensive games, best-selling games, layoffs 2022-2025",
+      "docs": "https://en.wikipedia.org/wiki/List_of_most_expensive_video_games_to_develop",
+      "access": "open",
+      "license": "CC BY-SA 4.0",
+      "endpoints": [
+        {
+          "id": "wiki-List_of_most_expensive_video_games_to_develop",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_most_expensive_video_games_to_develop&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_most_expensive_video_games_to_develop.json"
+        },
+        {
+          "id": "wiki-List_of_best-selling_PC_games",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_best-selling_PC_games&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_best-selling_PC_games.json"
+        },
+        {
+          "id": "wiki-List_of_best-selling_video_games",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_best-selling_video_games&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_best-selling_video_games.json"
+        },
+        {
+          "id": "wiki-2022–2026_video_game_industry_layoffs",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2022%E2%80%932026_video_game_industry_layoffs&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/2022-2026_video_game_industry_layoffs.json"
+        }
+      ]
+    },
+    {
+      "id": "data-settles-it",
+      "name": "The Most Expensive Video Games Ever Made, Ranked by Return",
+      "publisher": "Data Settles It Lab, on Zenodo",
+      "covers": "35 big-budget games: budget and revenue with a quote for each figure",
+      "docs": "https://zenodo.org/records/24463178",
+      "access": "open",
+      "license": "CC BY-NC-SA 4.0",
+      "endpoints": [
+        {
+          "id": "zenodo-merged_35_games.csv",
+          "url": "https://zenodo.org/api/records/24463178/files/merged_35_games.csv/content",
+          "format": "csv",
+          "out": "games/zenodo/merged_35_games.csv"
+        },
+        {
+          "id": "zenodo-src_budgets.csv",
+          "url": "https://zenodo.org/api/records/24463178/files/src_budgets.csv/content",
+          "format": "csv",
+          "out": "games/zenodo/src_budgets.csv"
+        },
+        {
+          "id": "zenodo-src_revenue_units.csv",
+          "url": "https://zenodo.org/api/records/24463178/files/src_revenue_units.csv/content",
+          "format": "csv",
+          "out": "games/zenodo/src_revenue_units.csv"
+        },
+        {
+          "id": "zenodo-fx_annual_averages.csv",
+          "url": "https://zenodo.org/api/records/24463178/files/fx_annual_averages.csv/content",
+          "format": "csv",
+          "out": "games/zenodo/fx_annual_averages.csv"
+        },
+        {
+          "id": "zenodo-bls_cpi_u_annual_CUUR0000SA0.csv",
+          "url": "https://zenodo.org/api/records/24463178/files/bls_cpi_u_annual_CUUR0000SA0.csv/content",
+          "format": "csv",
+          "out": "games/zenodo/bls_cpi_u_annual_CUUR0000SA0.csv"
+        }
+      ]
+    },
+    {
+      "id": "wikidata-games",
+      "name": "Wikidata: releases, copies sold, studio headcount",
+      "publisher": "Wikidata contributors",
+      "covers": "Releases by genre and year for about 144,000 games; copies sold for about 1,200; employees for about 270 studios; about 1,300 games whose only developer is one person",
+      "docs": "https://www.wikidata.org/wiki/Property:P2664",
+      "access": "open",
+      "license": "CC0",
+      "apiBase": "https://query.wikidata.org/sparql",
+      "endpoints": [
+        {
+          "id": "wikidata-genres",
+          "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fy%20%3Fgenre%20(COUNT(DISTINCT%20%3Fg)%20AS%20%3Fn)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP577%20%3Fd%3B%20wdt%3AP136%20%3Fgenre.%20BIND(YEAR(%3Fd)%20AS%20%3Fy)%20FILTER(%3Fy%20%3E%3D%201980)%20%7D%20GROUP%20BY%20%3Fy%20%3Fgenre",
+          "format": "json",
+          "out": "games/wikidata-genres.json"
+        },
+        {
+          "id": "wikidata-genre-names",
+          "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fgenre%20%3FgenreLabel%20WHERE%20%7B%20%7B%20SELECT%20DISTINCT%20%3Fgenre%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP136%20%3Fgenre%20%7D%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+          "format": "json",
+          "out": "games/wikidata-genre-names.json"
+        },
+        {
+          "id": "wikidata-units",
+          "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fg%20%3FgLabel%20%3Fn%20(YEAR(%3Fd)%20AS%20%3Fy)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP2664%20%3Fn.%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP577%20%3Fd%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+          "format": "json",
+          "out": "games/wikidata-units.json"
+        },
+        {
+          "id": "wikidata-staff",
+          "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fd%20%3FdLabel%20%3Fn%20%3Ft%20WHERE%20%7B%20%3Fd%20wdt%3AP31%20wd%3AQ210167%3B%20p%3AP1128%20%3Fs.%20%3Fs%20ps%3AP1128%20%3Fn.%20OPTIONAL%20%7B%20%3Fs%20pq%3AP585%20%3Ft%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D",
+          "format": "json",
+          "out": "games/wikidata-staff.json"
+        },
+        {
+          "id": "wikidata-solo",
+          "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fg%20%3FgLabel%20(MIN(YEAR(%3Fd))%20AS%20%3Fy)%20(GROUP_CONCAT(DISTINCT%20%3Fpl%3Bseparator%3D%22%7C%22)%20AS%20%3Fpeople)%20(COUNT(DISTINCT%20%3Fdev)%20AS%20%3Fdevs)%20(SAMPLE(%3Fst)%20AS%20%3Fsteam)%20WHERE%20%7B%20%3Fg%20wdt%3AP31%20wd%3AQ7889%3B%20wdt%3AP178%20%3Fp.%20%3Fp%20wdt%3AP31%20wd%3AQ5.%20%3Fg%20wdt%3AP178%20%3Fdev.%20%3Fp%20rdfs%3Alabel%20%3Fpl.%20FILTER(LANG(%3Fpl)%3D%22en%22)%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP577%20%3Fd%20%7D%20OPTIONAL%20%7B%20%3Fg%20wdt%3AP1733%20%3Fst%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%22.%20%7D%20%7D%20GROUP%20BY%20%3Fg%20%3FgLabel",
+          "format": "json",
+          "out": "games/wikidata-solo.json"
+        }
+      ]
+    },
+    {
+      "id": "smithers",
+      "name": "Game industry revenue 1970-2022",
+      "publisher": "Pelham Smithers, published by Visual Capitalist",
+      "covers": "World revenue by platform, adjusted for inflation",
+      "docs": "https://www.visualcapitalist.com/video-game-industry-revenues-by-platform/",
+      "access": "open",
+      "note": "Rounded to the nearest billion.",
+      "endpoints": [
+        {
+          "id": "industry-revenue",
+          "url": "https://www.visualcapitalist.com/video-game-industry-revenues-by-platform",
+          "format": "html",
+          "out": "games/industry-revenue.html"
+        }
+      ]
+    },
+    {
+      "id": "kickstarter-games",
+      "name": "Kickstarter video game projects",
+      "publisher": "Jasser Bakridi, ICT Institute",
+      "covers": "100 funded projects: team size, money raised, delivery",
+      "docs": "https://ictinstitute.nl/kickstarter-succes-video-game-dataset/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "kickstarter-xlsx",
+          "url": "https://ictinstitute.nl/wp-content/uploads/2022/08/DataSet_Failure-Rate-Crowdfunded-Video-Projects.xlsx",
+          "format": "xlsx",
+          "out": "games/kickstarter.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "steamspy",
+      "name": "SteamSpy API",
+      "publisher": "Sergey Galyonkin",
+      "covers": "Owner estimates for Steam games",
+      "docs": "https://steamspy.com/api.php",
+      "access": "restricted",
+      "note": "Blocks scripts with 403. Its owner ranges are included in the Steam Games Dataset.",
+      "endpoints": []
+    },
+    {
+      "id": "igdb",
+      "name": "IGDB, MobyGames, RAWG",
+      "publisher": "Twitch; Atari; RAWG",
+      "covers": "Game credits, companies, ratings",
+      "docs": "https://api-docs.igdb.com/",
+      "access": "token",
+      "note": "Not used. MobyGames credits would be the best source of team sizes, but its API is paid.",
+      "endpoints": []
+    },
+    {
+      "id": "kaggle-synthetic",
+      "name": "Kaggle \"Ultimate Video Game Industry Dataset 1990-2026\"",
+      "publisher": "Kaggle user",
+      "covers": "Budget, development time and revenue for 20,000 games",
+      "docs": "https://www.kaggle.com/datasets/kuldeepjangra/ultimate-video-game-industry-dataset-1990-2026/data",
+      "access": "restricted",
+      "note": "Rejected: the numbers are generated, not real.",
+      "endpoints": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "category": "ngo_and_other",
+  "sources": [
+    {
+      "id": "guttmacher",
+      "name": "Guttmacher-WHO abortion estimates",
+      "publisher": "Guttmacher Institute (supports abortion rights) with WHO, in The Lancet",
+      "covers": "Modelled induced abortions, periods between 1990 and 2019",
+      "docs": "https://pubmed.ncbi.nlm.nih.gov/32710833/",
+      "access": "open",
+      "note": "Figures are taken from the published abstracts and stored in data/manual/abortion-estimates.json.",
+      "endpoints": [
+        {
+          "id": "epmc-32710833",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32710833&resultType=core&format=json",
+          "format": "json",
+          "out": "europepmc/bearak-2020.json"
+        },
+        {
+          "id": "epmc-27179755",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27179755&resultType=core&format=json",
+          "format": "json",
+          "out": "europepmc/sedgh-2016.json"
+        },
+        {
+          "id": "epmc-17933648",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17933648&resultType=core&format=json",
+          "format": "json",
+          "out": "europepmc/sedgh-2007.json"
+        }
+      ]
+    },
+    {
+      "id": "johnston",
+      "name": "Johnston's Archive abortion statistics",
+      "publisher": "Wm. Robert Johnston (co-editor of the Abortion Worldwide Report; opposes abortion)",
+      "covers": "Officially reported abortions by country, 1921-2025",
+      "docs": "https://www.johnstonsarchive.net/policy/abortion/",
+      "access": "open",
+      "adapter": "johnston",
+      "endpoints": [
+        {
+          "id": "johnston-index",
+          "url": "https://www.johnstonsarchive.net/policy/abortion/index.html",
+          "format": "html",
+          "out": "johnston/index.html"
+        }
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia death-toll lists",
+      "publisher": "Wikipedia contributors",
+      "covers": "Wars, epidemics and famines since 1350 BC",
+      "docs": "https://www.mediawiki.org/wiki/API:Main_page",
+      "access": "open",
+      "license": "CC BY-SA 4.0",
+      "apiBase": "https://en.wikipedia.org/w/api.php",
+      "endpoints": [
+        {
+          "id": "wiki-List_of_wars_by_death_toll",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_wars_by_death_toll&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_wars_by_death_toll.json"
+        },
+        {
+          "id": "wiki-List_of_epidemics_and_pandemics",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_epidemics_and_pandemics&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_epidemics_and_pandemics.json"
+        },
+        {
+          "id": "wiki-List_of_famines",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_famines&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_famines.json"
+        },
+        {
+          "id": "wiki-List_of_genocides",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_genocides&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/List_of_genocides.json"
+        },
+        {
+          "id": "wiki-World_War_I_casualties",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=World_War_I_casualties&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/World_War_I_casualties.json"
+        },
+        {
+          "id": "wiki-World_War_II_casualties",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=World_War_II_casualties&prop=text&format=json&redirects=1",
+          "format": "json",
+          "out": "wikipedia/World_War_II_casualties.json"
+        }
+      ]
+    }
+  ]
+}

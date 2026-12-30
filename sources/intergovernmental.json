@@ -1,0 +1,283 @@
+{
+  "category": "intergovernmental",
+  "sources": [
+    {
+      "id": "who-ghe",
+      "name": "WHO Global Health Estimates",
+      "publisher": "World Health Organization",
+      "covers": "183 countries, 2000-2023, ~200 causes",
+      "docs": "https://www.who.int/data/global-health-estimates",
+      "access": "open",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "apiBase": "https://xmart-api-public.who.int/DEX_CMS/",
+      "adapter": "who-ghe",
+      "endpoints": [
+        {
+          "id": "ghe-full",
+          "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL",
+          "format": "odata",
+          "out": "who/ghe-{year}.json"
+        }
+      ]
+    },
+    {
+      "id": "who-mdb",
+      "name": "WHO Mortality Database (raw national records)",
+      "publisher": "National statistics offices, collected by WHO",
+      "covers": "Registered deaths by cause as sent in by about 120 countries, 1950-2024 (Hungary 1955+, Japan 1950+, China 1987-2000 sample areas)",
+      "docs": "https://www.who.int/data/data-collection-tools/who-mortality-database",
+      "access": "open",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "note": "Raw death counts coded in ICD-7 to ICD-10; mapped to this site's causes in scripts/lib/national.mjs.",
+      "endpoints": [
+        {
+          "id": "whomd-mort_country_codes",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip",
+          "format": "zip/csv",
+          "out": "whomd/mort_country_codes.zip"
+        },
+        {
+          "id": "whomd-mort_pop",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip",
+          "format": "zip/csv",
+          "out": "whomd/mort_pop.zip"
+        },
+        {
+          "id": "whomd-morticd07",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd07.zip"
+        },
+        {
+          "id": "whomd-morticd08",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd08.zip"
+        },
+        {
+          "id": "whomd-morticd09",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd09.zip"
+        },
+        {
+          "id": "whomd-morticd10_part1",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part1.zip"
+        },
+        {
+          "id": "whomd-morticd10_part2",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part2.zip"
+        },
+        {
+          "id": "whomd-morticd10_part3",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part3.zip"
+        },
+        {
+          "id": "whomd-morticd10_part4",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part4.zip"
+        },
+        {
+          "id": "whomd-morticd10_part5",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part5.zip"
+        },
+        {
+          "id": "whomd-morticd10_part6",
+          "url": "https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip",
+          "format": "zip/csv",
+          "out": "whomd/morticd10_part6.zip"
+        }
+      ]
+    },
+    {
+      "id": "who-gho",
+      "name": "WHO Global Health Observatory OData API",
+      "publisher": "World Health Organization",
+      "covers": "2,000+ health indicators",
+      "docs": "https://www.who.int/data/gho/info/gho-odata-api",
+      "access": "open",
+      "apiBase": "https://ghoapi.azureedge.net/api/",
+      "endpoints": [
+        {
+          "id": "gho-death-indicators",
+          "url": "https://ghoapi.azureedge.net/api/Indicator?$filter=contains(IndicatorName,'deaths')",
+          "format": "json",
+          "out": "who/gho-death-indicators.json"
+        }
+      ]
+    },
+    {
+      "id": "un-wpp",
+      "name": "UN World Population Prospects",
+      "publisher": "UN Population Division",
+      "covers": "All deaths and births, 1950-2023 (projections excluded)",
+      "docs": "https://population.un.org/dataportal/",
+      "access": "open",
+      "license": "CC BY 3.0 IGO",
+      "apiBase": "https://population.un.org/dataportalapi/api/v1/",
+      "note": "Data calls on the UN API need a bearer token; the same series is downloaded through Our World in Data.",
+      "endpoints": [
+        {
+          "id": "un-indicators",
+          "url": "https://population.un.org/dataportalapi/api/v1/indicators?pageSize=100",
+          "format": "json",
+          "out": "un/indicators.json"
+        },
+        {
+          "id": "owid-births-and-deaths-projected-to-2100",
+          "url": "https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100.csv",
+          "format": "csv",
+          "out": "owid/births-and-deaths-projected-to-2100.csv"
+        }
+      ]
+    },
+    {
+      "id": "un-igme",
+      "name": "UN IGME child mortality",
+      "publisher": "UNICEF, WHO, World Bank, UN DESA",
+      "covers": "Newborn, infant and under-5 deaths, 1990-2024",
+      "docs": "https://childmortality.org/",
+      "access": "open",
+      "license": "CC BY 3.0 IGO",
+      "endpoints": [
+        {
+          "id": "owid-number-of-neonatal-deaths-by-region",
+          "url": "https://ourworldindata.org/grapher/number-of-neonatal-deaths-by-region.csv",
+          "format": "csv",
+          "out": "owid/number-of-neonatal-deaths-by-region.csv"
+        },
+        {
+          "id": "owid-number-of-infant-deaths",
+          "url": "https://ourworldindata.org/grapher/number-of-infant-deaths.csv",
+          "format": "csv",
+          "out": "owid/number-of-infant-deaths.csv"
+        },
+        {
+          "id": "owid-number-of-under-five-deaths",
+          "url": "https://ourworldindata.org/grapher/number-of-under-five-deaths.csv",
+          "format": "csv",
+          "out": "owid/number-of-under-five-deaths.csv"
+        },
+        {
+          "id": "owid-child-mortality",
+          "url": "https://ourworldindata.org/grapher/child-mortality.csv",
+          "format": "csv",
+          "out": "owid/child-mortality.csv"
+        }
+      ]
+    },
+    {
+      "id": "un-mmeig",
+      "name": "UN maternal mortality estimates",
+      "publisher": "WHO, UNICEF, UNFPA, World Bank",
+      "covers": "Maternal deaths, 1985-2020",
+      "docs": "https://www.who.int/data/gho/data/themes/maternal-and-reproductive-health",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-number-of-maternal-deaths-by-region",
+          "url": "https://ourworldindata.org/grapher/number-of-maternal-deaths-by-region.csv",
+          "format": "csv",
+          "out": "owid/number-of-maternal-deaths-by-region.csv"
+        }
+      ]
+    },
+    {
+      "id": "unaids",
+      "name": "UNAIDS",
+      "publisher": "UNAIDS",
+      "covers": "AIDS deaths, 1990-2024",
+      "docs": "https://aidsinfo.unaids.org/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-deaths-from-aids-un",
+          "url": "https://ourworldindata.org/grapher/deaths-from-aids-un.csv",
+          "format": "csv",
+          "out": "owid/deaths-from-aids-un.csv"
+        }
+      ]
+    },
+    {
+      "id": "who-tb",
+      "name": "WHO Global Tuberculosis Report",
+      "publisher": "World Health Organization",
+      "covers": "TB deaths, 2000-2024",
+      "docs": "https://www.who.int/teams/global-tuberculosis-programme/data",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-tuberculosis-deaths-who",
+          "url": "https://ourworldindata.org/grapher/tuberculosis-deaths-who.csv",
+          "format": "csv",
+          "out": "owid/tuberculosis-deaths-who.csv"
+        }
+      ]
+    },
+    {
+      "id": "unodc",
+      "name": "UNODC homicide statistics",
+      "publisher": "UN Office on Drugs and Crime",
+      "covers": "Homicides, 2000-2024",
+      "docs": "https://dataunodc.un.org/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-homicides-unodc",
+          "url": "https://ourworldindata.org/grapher/homicides-unodc.csv",
+          "format": "csv",
+          "out": "owid/homicides-unodc.csv"
+        }
+      ]
+    },
+    {
+      "id": "who-covid",
+      "name": "WHO confirmed COVID-19 deaths",
+      "publisher": "World Health Organization",
+      "covers": "Reported COVID-19 deaths, 2020-2026",
+      "docs": "https://data.who.int/dashboards/covid19/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-cumulative-covid-deaths-region",
+          "url": "https://ourworldindata.org/grapher/cumulative-covid-deaths-region.csv",
+          "format": "csv",
+          "out": "owid/cumulative-covid-deaths-region.csv"
+        }
+      ]
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Indicators API",
+      "publisher": "World Bank",
+      "covers": "Crude death rate, 1960+",
+      "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "access": "open",
+      "license": "CC BY 4.0",
+      "apiBase": "https://api.worldbank.org/v2/",
+      "endpoints": [
+        {
+          "id": "wb-cdr",
+          "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.CDRT.IN?format=json&per_page=200",
+          "format": "json",
+          "out": "worldbank/crude-death-rate.json"
+        },
+        {
+          "id": "wb-china-urban",
+          "url": "https://api.worldbank.org/v2/country/CHN/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=200",
+          "format": "json",
+          "out": "worldbank/china-urban-share.json"
+        }
+      ]
+    }
+  ]
+}

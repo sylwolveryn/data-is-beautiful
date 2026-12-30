@@ -1,0 +1,12 @@
+{
+  "note": "Annual averages for each period, from the published abstracts (raw copies in data/raw/europepmc). Different studies use different models, so jumps between them are partly methodological.",
+  "bayesian": [
+    { "from": 1990, "to": 1994, "value": 50.4e6, "lo": 48.6e6, "hi": 59.9e6, "study": "Sedgh 2016" },
+    { "from": 2010, "to": 2014, "value": 56.3e6, "lo": 52.4e6, "hi": 70.0e6, "study": "Sedgh 2016" },
+    { "from": 2015, "to": 2019, "value": 73.3e6, "lo": 66.7e6, "hi": 82.0e6, "study": "Bearak 2020" }
+  ],
+  "direct": [
+    { "from": 1995, "to": 1995, "value": 46e6, "study": "Sedgh 2007" },
+    { "from": 2003, "to": 2003, "value": 42e6, "study": "Sedgh 2007" }
+  ]
+}

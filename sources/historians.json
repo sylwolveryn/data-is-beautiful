@@ -1,0 +1,146 @@
+{
+  "category": "historians",
+  "sources": [
+    {
+      "id": "hyde",
+      "name": "HYDE / Gapminder / UN long-run population",
+      "publisher": "Utrecht University / PBL, via Our World in Data",
+      "covers": "World population, 10,000 BC to today",
+      "docs": "https://www.pbl.nl/en/hyde",
+      "access": "open",
+      "license": "CC BY",
+      "endpoints": [
+        {
+          "id": "owid-population",
+          "url": "https://ourworldindata.org/grapher/population.csv",
+          "format": "csv",
+          "out": "owid/population.csv"
+        },
+        {
+          "id": "owid-life-expectancy",
+          "url": "https://ourworldindata.org/grapher/life-expectancy.csv",
+          "format": "csv",
+          "out": "owid/life-expectancy.csv"
+        }
+      ]
+    },
+    {
+      "id": "prb",
+      "name": "How Many People Have Ever Lived on Earth?",
+      "publisher": "Population Reference Bureau (Kaneda & Haub)",
+      "covers": "Births and birth rates, 190,000 BC to 2022",
+      "docs": "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "prb-article",
+          "url": "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
+          "format": "html",
+          "out": "prb/ever-lived.html"
+        }
+      ]
+    },
+    {
+      "id": "gurven-kaplan",
+      "name": "Longevity Among Hunter-Gatherers (2007)",
+      "publisher": "Gurven & Kaplan",
+      "covers": "Causes of 3,328 deaths in small-scale societies",
+      "docs": "https://doi.org/10.1111/j.1728-4457.2007.00171.x",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "gurven-pdf",
+          "url": "https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf",
+          "format": "pdf",
+          "out": "papers/gurven-kaplan-2007.pdf"
+        }
+      ]
+    },
+    {
+      "id": "brecke",
+      "name": "Conflict Catalog",
+      "publisher": "Peter Brecke, Georgia Tech",
+      "covers": "3,708 violent conflicts, 1400-2000",
+      "docs": "https://brecke.inta.gatech.edu/research/conflict/",
+      "access": "open",
+      "note": "Author asks for permission before redistributing the raw file.",
+      "endpoints": [
+        {
+          "id": "owid-global-deaths-in-violent-political-conflicts-over-the-long-run",
+          "url": "https://ourworldindata.org/grapher/global-deaths-in-violent-political-conflicts-over-the-long-run.csv",
+          "format": "csv",
+          "out": "owid/global-deaths-in-violent-political-conflicts-over-the-long-run.csv"
+        },
+        {
+          "id": "brecke-xlsx",
+          "url": "https://brecke.inta.gatech.edu/wp-content/uploads/sites/19/2018/09/Conflict-Catalog-18-vars.xlsx",
+          "format": "xlsx",
+          "out": "brecke/conflict-catalog.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "marani",
+      "name": "Global Epidemics Dataset",
+      "publisher": "Marani, Katul, Pan & Parolari",
+      "covers": "~540 epidemics, 1500-2020",
+      "docs": "https://doi.org/10.5281/zenodo.7543747",
+      "access": "open",
+      "license": "CC BY 4.0",
+      "endpoints": [
+        {
+          "id": "marani-xlsx",
+          "url": "https://zenodo.org/api/records/7543747/files/Epidemics%20dataset%2021%20March%202021.xlsx/content",
+          "format": "xlsx",
+          "out": "marani/epidemics.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "wpf-famines",
+      "name": "Famine deaths",
+      "publisher": "World Peace Foundation, via Our World in Data",
+      "covers": "Famine deaths, 1870-2023",
+      "docs": "https://ourworldindata.org/famines",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-deaths-from-famines-by-region-and-year",
+          "url": "https://ourworldindata.org/grapher/deaths-from-famines-by-region-and-year.csv",
+          "format": "csv",
+          "out": "owid/deaths-from-famines-by-region-and-year.csv"
+        },
+        {
+          "id": "owid-famines-and-the-deaths-in-them",
+          "url": "https://ourworldindata.org/grapher/famines-and-the-deaths-in-them.csv",
+          "format": "csv",
+          "out": "owid/famines-and-the-deaths-in-them.csv"
+        },
+        {
+          "id": "owid-deaths-from-famines-by-country-and-year",
+          "url": "https://ourworldindata.org/grapher/deaths-from-famines-by-country-and-year.csv",
+          "format": "csv",
+          "out": "owid/deaths-from-famines-by-country-and-year.csv"
+        }
+      ]
+    },
+    {
+      "id": "london-bills",
+      "name": "London Bills of Mortality (Death by Numbers)",
+      "publisher": "George Mason University, RRCHNM",
+      "covers": "London parish death records, 1636-1754",
+      "docs": "https://deathbynumbers.org/",
+      "access": "open",
+      "apiBase": "https://data.chnm.org/bom/",
+      "adapter": "london-bills",
+      "endpoints": [
+        {
+          "id": "bom-causes",
+          "url": "https://data.chnm.org/bom/causes",
+          "format": "json",
+          "out": "london/causes-{year}.json"
+        }
+      ]
+    }
+  ]
+}

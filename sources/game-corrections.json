@@ -1,0 +1,157 @@
+{
+ "about": "Sentences the script read wrongly, found by hand. 'starts' is the start of the sentence; without it every such figure from the article is dropped.",
+ "reject": [
+  {
+   "game": "Hitman Go",
+   "field": "team",
+   "why": "A plan for another series"
+  },
+  {
+   "game": "Sonic Adventure 2",
+   "field": "team",
+   "starts": "Only 11 staff members",
+   "why": "Size of the earlier game's team"
+  },
+  {
+   "game": "Halo 5: Guardians",
+   "field": "team",
+   "why": "Artists only"
+  },
+  {
+   "game": "Tamagotchi Plaza",
+   "field": "copies",
+   "why": "Toy sales"
+  },
+  {
+   "game": "Underworld Ascendant",
+   "field": "budget",
+   "why": "A general remark, not this game's budget"
+  },
+  {
+   "game": "FIFA 11",
+   "field": "budget",
+   "why": "Money inside the game"
+  },
+  {
+   "game": "Alpha Protocol",
+   "field": "budget",
+   "why": "One cut segment only"
+  },
+  {
+   "game": "Hollywood Mogul",
+   "field": "budget",
+   "why": "Money inside the game"
+  },
+  {
+   "game": "Steven Spielberg's Director's Chair",
+   "field": "budget",
+   "why": "Money inside the game"
+  },
+  {
+   "game": "The Angry Birds Movie 2",
+   "field": "budget",
+   "why": "A film"
+  },
+  {
+   "game": "Infiniminer",
+   "field": "budget",
+   "why": "Another game's budget"
+  },
+  {
+   "game": "Eternal Darkness",
+   "field": "budget",
+   "why": "A crowdfunding goal for another game"
+  },
+  {
+   "game": "Phantom Dust",
+   "field": "budget",
+   "why": "Budget of a cancelled remake"
+  },
+  {
+   "game": "Monster in My Pocket",
+   "field": "budget",
+   "why": "A planned TV series"
+  },
+  {
+   "game": "Ultima Underworld: The Stygian Abyss",
+   "field": "budget",
+   "why": "An advance, not the cost"
+  },
+  {
+   "game": "Stonekeep",
+   "field": "budget",
+   "why": "The first plan, not the final cost"
+  },
+  {
+   "game": "Rome Reborn",
+   "field": "budget",
+   "why": "Not a game"
+  },
+  {
+   "game": "Shenmue II",
+   "field": "budget",
+   "why": "Cost of the first Shenmue"
+  },
+  {
+   "game": "Killzone 2",
+   "field": "budget",
+   "why": "The first plan; it more than doubled"
+  },
+  {
+   "game": "The Witness (2016 video game)",
+   "field": "revenue",
+   "why": "Revenue of Braid",
+   "starts": "Instead, he put revenues"
+  },
+  {
+   "game": "Mortal Kombat (1992 video game)",
+   "field": "revenue",
+   "why": "Includes film licensing"
+  },
+  {
+   "game": "Perfect Dark Zero",
+   "field": "team",
+   "why": "Size at the start only"
+  },
+  {
+   "game": "Grounded (video game)",
+   "field": "team",
+   "why": "Size at the start only"
+  },
+  {
+   "game": "Starlink: Battle for Atlas",
+   "field": "team",
+   "why": "Size at the start only"
+  },
+  {
+   "game": "Ruiner",
+   "field": "solo",
+   "why": "Made by the studio Reikon Games"
+  },
+  {
+   "game": "Ruiner (video game)",
+   "field": "solo",
+   "why": "Made by the studio Reikon Games"
+  },
+  {
+   "game": "The Binding of Isaac",
+   "field": "solo",
+   "why": "Two developers"
+  },
+  {
+   "game": "The Binding of Isaac (video game)",
+   "field": "solo",
+   "why": "Two developers"
+  },
+  {
+   "game": "Slender: The Arrival",
+   "field": "solo",
+   "why": "Co-developed by a studio"
+  },
+  {
+   "game": "Phoenix Point",
+   "field": "team",
+   "why": "Size of one part of the team"
+  }
+ ]
+}

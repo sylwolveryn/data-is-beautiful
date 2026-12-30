@@ -1,0 +1,115 @@
+{
+  "category": "government",
+  "sources": [
+    {
+      "id": "cdc-nchs",
+      "name": "US CDC / NCHS leading causes of death",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "covers": "United States, 1999-2017 counts; 1900+ age-adjusted rates; 2020-2023 weekly counts",
+      "docs": "https://data.cdc.gov/",
+      "access": "open",
+      "license": "Public domain",
+      "apiBase": "https://data.cdc.gov/resource/",
+      "endpoints": [
+        {
+          "id": "cdc-bi63-dtpu",
+          "url": "https://data.cdc.gov/resource/bi63-dtpu.json?state=United States&$limit=5000",
+          "format": "json",
+          "out": "cdc/leading-causes-1999-2017.json"
+        },
+        {
+          "id": "cdc-6rkc-nb2q",
+          "url": "https://data.cdc.gov/resource/6rkc-nb2q.json?$limit=5000",
+          "format": "json",
+          "out": "cdc/rates-since-1900.json"
+        },
+        {
+          "id": "cdc-muzy-jte6",
+          "url": "https://data.cdc.gov/resource/muzy-jte6.json?jurisdiction_of_occurrence=United States&$limit=5000",
+          "format": "json",
+          "out": "cdc/weekly-2020-2023.json"
+        }
+      ]
+    },
+    {
+      "id": "cdc-wonder",
+      "name": "CDC WONDER",
+      "publisher": "US CDC",
+      "covers": "US death certificates, 1968+",
+      "docs": "https://wonder.cdc.gov/wonder/help/wonder-api.html",
+      "access": "open",
+      "note": "XML POST API; national data only. Data-use terms must be accepted in the request.",
+      "apiBase": "https://wonder.cdc.gov/controller/datarequest/",
+      "endpoints": []
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "publisher": "European Commission",
+      "covers": "EU causes of death 2011+; legally induced abortions 1960+",
+      "docs": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access",
+      "access": "open",
+      "license": "CC BY 4.0",
+      "apiBase": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+      "endpoints": [
+        {
+          "id": "eurostat-cod",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_aro?geo=EU27_2020&sex=T&age=TOTAL&unit=NR&resid=TOT_IN",
+          "format": "json-stat",
+          "out": "eurostat/causes-of-death-eu27.json"
+        },
+        {
+          "id": "eurostat-abortion",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fabort?lang=en",
+          "format": "json-stat",
+          "out": "eurostat/abortions.json"
+        }
+      ]
+    },
+    {
+      "id": "japan-vs",
+      "name": "Vital Statistics of Japan",
+      "publisher": "Ministry of Health, Labour and Welfare, via e-Stat",
+      "covers": "Japan, deaths by leading cause, 1899-2011",
+      "docs": "https://data.e-gov.go.jp/data/en/dataset/mhlw_20211015_0062",
+      "access": "open",
+      "license": "Government of Japan Standard Terms of Use (CC BY compatible)",
+      "note": "The e-Stat API needs a free application ID; file downloads do not.",
+      "apiBase": "https://api.e-stat.go.jp/rest/3.0/app/",
+      "endpoints": [
+        {
+          "id": "japan-causes-1899",
+          "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000014887859&fileKind=1",
+          "format": "csv (Shift-JIS)",
+          "out": "japan/causes-1899-2011.csv"
+        },
+        {
+          "id": "japan-leading-causes",
+          "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000014887858&fileKind=1",
+          "format": "csv (Shift-JIS)",
+          "out": "japan/leading-causes.csv"
+        }
+      ]
+    },
+    {
+      "id": "ksh",
+      "name": "Hungarian Central Statistical Office (KSH)",
+      "publisher": "KSH",
+      "covers": "Hungary, deaths by cause",
+      "docs": "https://www.ksh.hu/stadat_eng",
+      "access": "restricted",
+      "note": "The site rejects automated downloads. Hungary sends the same death records to WHO, which is what this site uses.",
+      "endpoints": []
+    },
+    {
+      "id": "china-nbs",
+      "name": "National Bureau of Statistics of China",
+      "publisher": "NBS",
+      "covers": "China, population and mortality",
+      "docs": "https://data.stats.gov.cn/english/",
+      "access": "restricted",
+      "note": "The data service answers automated requests with 403, so nothing is taken from it.",
+      "endpoints": []
+    }
+  ]
+}

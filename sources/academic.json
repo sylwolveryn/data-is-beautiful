@@ -1,0 +1,130 @@
+{
+  "category": "academic",
+  "sources": [
+    {
+      "id": "ucdp",
+      "name": "Uppsala Conflict Data Program",
+      "publisher": "Uppsala University",
+      "covers": "Armed conflict deaths, 1989-2025",
+      "docs": "https://ucdp.uu.se/apidocs/",
+      "access": "open",
+      "license": "CC BY 4.0",
+      "apiBase": "https://ucdpapi.pcr.uu.se/api/",
+      "note": "The live API needs a free token (header x-ucdp-access-token); bulk files are open.",
+      "endpoints": [
+        {
+          "id": "owid-deaths-in-armed-conflicts-by-region",
+          "url": "https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-region.csv",
+          "format": "csv",
+          "out": "owid/deaths-in-armed-conflicts-by-region.csv"
+        },
+        {
+          "id": "owid-deaths-in-armed-conflicts",
+          "url": "https://ourworldindata.org/grapher/deaths-in-armed-conflicts.csv",
+          "format": "csv",
+          "out": "owid/deaths-in-armed-conflicts.csv"
+        },
+        {
+          "id": "ucdp-organized-violence",
+          "url": "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip",
+          "format": "zip",
+          "out": "ucdp/organizedviolencecy-261-csv.zip"
+        }
+      ]
+    },
+    {
+      "id": "cow",
+      "name": "Correlates of War",
+      "publisher": "Correlates of War Project",
+      "covers": "War deaths (mostly combatants), 1816-2014",
+      "docs": "https://correlatesofwar.org/",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-deaths-in-wars-correlates-of-war",
+          "url": "https://ourworldindata.org/grapher/deaths-in-wars-correlates-of-war.csv",
+          "format": "csv",
+          "out": "owid/deaths-in-wars-correlates-of-war.csv"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "name": "Project Mars",
+      "publisher": "Jason Lyall et al.",
+      "covers": "Conventional war deaths, 1800-2011",
+      "docs": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/DUO7IE",
+      "access": "open",
+      "endpoints": [
+        {
+          "id": "owid-deaths-in-wars-project-mars",
+          "url": "https://ourworldindata.org/grapher/deaths-in-wars-project-mars.csv",
+          "format": "csv",
+          "out": "owid/deaths-in-wars-project-mars.csv"
+        }
+      ]
+    },
+    {
+      "id": "gtd",
+      "name": "Global Terrorism Database",
+      "publisher": "START, University of Maryland",
+      "covers": "Terrorism deaths, 1970-2021",
+      "docs": "https://www.start.umd.edu/gtd/",
+      "access": "open",
+      "note": "Raw database needs registration; aggregates are open via Our World in Data.",
+      "endpoints": [
+        {
+          "id": "owid-terrorism-deaths",
+          "url": "https://ourworldindata.org/grapher/terrorism-deaths.csv",
+          "format": "csv",
+          "out": "owid/terrorism-deaths.csv"
+        }
+      ]
+    },
+    {
+      "id": "emdat",
+      "name": "EM-DAT disasters",
+      "publisher": "CRED, UCLouvain",
+      "covers": "Natural disaster deaths, 1900+",
+      "docs": "https://www.emdat.be/",
+      "access": "open",
+      "note": "Raw database needs registration; aggregates are open via Our World in Data.",
+      "endpoints": [
+        {
+          "id": "owid-number-of-deaths-from-natural-disasters",
+          "url": "https://ourworldindata.org/grapher/number-of-deaths-from-natural-disasters.csv",
+          "format": "csv",
+          "out": "owid/number-of-deaths-from-natural-disasters.csv"
+        }
+      ]
+    },
+    {
+      "id": "ihme-gbd",
+      "name": "IHME Global Burden of Disease",
+      "publisher": "University of Washington (Gates-funded)",
+      "covers": "1990-2023, ~290 causes",
+      "docs": "https://vizhub.healthdata.org/gbd-results/",
+      "access": "restricted",
+      "note": "The main independent rival to WHO. Redistribution is not allowed and download needs a free login. Export \"Deaths / Number / Global / All ages / Both\" as CSV into data/raw/ihme/ and re-run the build to add it.",
+      "endpoints": []
+    },
+    {
+      "id": "acled",
+      "name": "ACLED",
+      "publisher": "Armed Conflict Location & Event Data",
+      "covers": "Political violence events, 1997+",
+      "docs": "https://acleddata.com/acled-api-documentation",
+      "access": "token",
+      "endpoints": []
+    },
+    {
+      "id": "hmd",
+      "name": "Human Mortality Database",
+      "publisher": "Max Planck Institute, UC Berkeley, INED",
+      "covers": "Life tables, up to 1751+",
+      "docs": "https://www.mortality.org/",
+      "access": "token",
+      "endpoints": []
+    }
+  ]
+}
