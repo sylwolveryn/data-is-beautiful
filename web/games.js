@@ -1,4 +1,5 @@
 /* global d3 */
+import { choose, sortFrom, sortText, years } from './link.js';
 const [D, SRC, STATUS] = await Promise.all(['games', 'sources', 'status'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok && f !== 'status') throw new Error(`data/${f}.json: HTTP ${r.status}`); return r.ok ? r.json() : null; })));
 const $ = id => document.getElementById(id), root = $('game'), TABS = { roi: drawRoi, small: drawSmall, genres: drawGenres, teams: drawTeams, studios: drawStudios, industry: drawIndustry, gsources: drawSources };
 const HUE = Object.fromEntries(D.genres.map((g, i) => [g.id, ['infectious', 'chronic', 'birth', 'violence', 'abortion', 'hunger', 'accidents', 'suicide'][i]])), GN = new Map(D.genres.map(g => [g.id, g.name]));
@@ -173,6 +174,25 @@ function update() {
   $('gFrom').value = S.from; $('gTo').value = S.to; $('gGenreSum').textContent = S.genres.size === D.genres.length ? 'All genres' : S.genres.size > 1 ? `${S.genres.size} genres` : GN.get([...S.genres][0]); $('gGenreList').querySelectorAll('input').forEach(i => { i.checked = S.genres.has(i.value); }); notice(); TABS[S.tab]();
 }
 export function show(tab) { if (Object.hasOwn(TABS, tab || '')) S.tab = tab; if (S.tab !== 'roi') halt(); update(); }
+/** Which filters a tab has is read from the page itself (data-for), so a link holds exactly what the tab shows. */
+const has = id => $(id).closest('[data-for]').dataset.for.split(' ').includes(S.tab), COLS = ['t', 'y', 'gn', 'n', 'b0', 'r0', 'x'], TABLE = { roi: ['sort', 'rows', 'gSearch', COLS, 'x'], small: ['msort', 'mrows', 'gSmallSearch', [...COLS, 'per'], 'r0'], studios: ['ssort', 'srows', 'gStudioSearch', ['name', 'gn', 'games', 'staff', 'sum', 'per', 'best'], 'sum'] };
+const SELECTS = [['gMoney', 'money', 'prices'], ['gCut', 'cut', 'sales'], ['gTeam', 'team', 'team'], ['gCap', 'cap', 'budget'], ['gEvidence', 'evidence', 'figures']];
+/** The open tab and its settings, for a link. */
+export function state() {
+  const p = {}, t = TABLE[S.tab]; if (S.tab === 'gsources') return [S.tab, p];
+  if (has('gGenreBox') && S.genres.size < D.genres.length) p.genres = [...S.genres].join(','); if (has('gFrom')) { p.from = S.from; p.to = S.to; }
+  for (const [id, k, name] of SELECTS) if (has(id)) p[name] = S[k];
+  if (S.tab === 'roi') { p.year = S.upto; p.game = S.pick; } if (S.tab === 'genres') { p.store = $('gStore').value; p.show = $('gShare').value; }
+  if (t) { p.sort = sortText(S[t[0]]); p.search = $(t[2]).value.trim(); p.rows = S[t[1]] > 25 ? 'all' : ''; } return [S.tab, p];
+}
+/** Opens a tab with the settings of a link. Whatever the link leaves out goes back to its default. */
+export async function openLink(tab, p) {
+  halt(); S.tab = Object.hasOwn(TABS, tab || '') ? tab : 'roi'; const g = (p.genres || '').split(',').filter(q => GN.has(q)), y = Number(p.year || NaN);
+  S.genres = new Set(g.length ? g : GN.keys()); [S.from, S.to] = years(p, FIRST, LAST, [FIRST, LAST]); S.upto = Number.isInteger(y) && y >= S.from && y <= S.to ? y : S.to; S.pick = p.game || null;
+  for (const [id, k, name] of SELECTS) S[k] = k === 'cap' ? +choose($(id), p[name]) : choose($(id), p[name]); choose($('gStore'), p.store); choose($('gShare'), p.show);
+  for (const [name, [sort, rows, search, cols, first]] of Object.entries(TABLE)) { const q = name === S.tab ? p : {}; S[sort] = sortFrom(q.sort, cols, [first, -1]); S[rows] = q.rows === 'all' ? 1e4 : 25; $(search).value = q.search || ''; }
+  update();
+}
 $('gGenreList').innerHTML = D.genres.map(g => `<label><input type="checkbox" value="${g.id}"><span class="key" style="background:${css(HUE[g.id])};margin:0"></span>${g.name}</label>`).join('');
 $('gGenreList').onchange = e => { const v = e.target.value; if (e.target.checked) S.genres.add(v); else if (S.genres.size > 1) S.genres.delete(v); update(); }; $('gGenreAll').onclick = () => { D.genres.forEach(g => S.genres.add(g.id)); update(); };
 $('gTabs').onclick = e => { if (e.target.dataset.tab) location.hash = `game/${e.target.dataset.tab}`; };

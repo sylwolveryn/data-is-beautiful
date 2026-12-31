@@ -31,7 +31,7 @@ npm run check      # tests that every endpoint still answers
 - `scripts/lib/national.mjs`: reads the raw WHO Mortality Database (ICD-7 to ICD-10) and maps it to this site's causes.
 - `scripts/build-games.mjs`: every transformation for the Game tab. `scripts/lib/figures.mjs` reads budgets, teams and sales out of sentences.
 - `sources/game-corrections.json`: sentences the script misread, dropped by hand.
-- `web/`: static site. `shell.js` switches topics; `app.js` is Death, `games.js` is Game. `web/data/geo/<place>.json` is loaded only when a place is picked.
+- `web/`: static site. `shell.js` switches topics and copies links; `link.js` turns settings into a link and back; `app.js` is Death, `games.js` is Game. `web/data/geo/<place>.json` is loaded only when a place is picked.
 
 ## Add IHME Global Burden of Disease
 Its licence blocks redistribution, so download it yourself: log in at https://vizhub.healthdata.org/gbd-results/, export Deaths / Number / Global / Both / All ages as CSV into `data/raw/ihme/`, then `npm run build`.

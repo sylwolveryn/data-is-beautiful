@@ -1,4 +1,5 @@
 /* global d3 */
+import { choose, years } from './link.js';
 const [D, SRC, STATUS] = await Promise.all(['index', 'sources', 'status'].map(f => fetch(`data/${f}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null))).then(([d, s, ...r]) => { if (!d || !s) throw new Error('data/index.json is missing'); return [d, s.filter(q => q.category !== 'games'), ...r]; });
 const $ = id => document.getElementById(id), cause = new Map(D.causes.map(c => [c.id, c])), group = new Map(D.groups.map(g => [g.id, g]));
 const OFFICIAL = new Set(['intergovernmental', 'government']), camp = d => (OFFICIAL.has(d.kind) ? 'official' : 'independent');
@@ -349,14 +350,39 @@ function update() {
   ({ time: drawTime, race: drawRace, compare: drawCompare, sources: drawSources })[S.tab]();
 }
 $('detail').innerHTML = `<option value="groups">Grouped</option><option value="all">Full breakdown</option><optgroup label="Only one group">${D.groups.filter(g => !['other', 'suicide', 'abortion'].includes(g.id)).map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</optgroup>`;
-export function show(tab) { if (['time', 'race', 'compare', 'sources'].includes(tab)) S.tab = tab; if (S.tab === 'race') { R.t = 0; if (!S.touched) S.detail = $('detail').value = 'all'; } else if (S.tab === 'time' && !S.touched) S.detail = $('detail').value = 'groups'; update(); }
+let opening = 0; const autoDetail = tab => (tab === 'race' ? 'all' : 'groups'), same = (a, b) => a.size === b.size && [...a].every(q => b.has(q));
+export function show(tab) { opening++; if (['time', 'race', 'compare', 'sources'].includes(tab)) S.tab = tab; if (S.tab === 'race') { R.t = 0; if (!S.touched) S.detail = $('detail').value = 'all'; } else if (S.tab === 'time' && !S.touched) S.detail = $('detail').value = 'groups'; update(); }
+/** The open tab and its settings, for a link. Places that use their recommended datasets are not listed under datasets. */
+export function state() {
+  const t = S.tab, chart = t === 'time' || t === 'race'; if (t === 'sources') return [t, {}];
+  const own = S.geos.filter(g => !same(S.sel.get(g), new Set(PLACE.get(g).defaults))).map(g => `${g}:${[...S.sel.get(g)].join(',') || 'none'}`);
+  return [t, { places: S.geos.join(','), from: S.from, to: S.to,
+    ...(chart && { layout: multi() ? S.layout : '', datasets: own.join('~'), overlap: S.merge, causes: S.detail, measure: S.measure, abortion: S.abortion ? 'yes' : 'no' }),
+    ...(t === 'time' && { chart: S.shape, hide: [...S.hidden].join(','), table: $('tableWrap').hidden ? '' : 'yes' }),
+    ...(t === 'race' && { year: Math.round(xScale(0, 1).invert(R.t)), seconds: $('speed').value }),
+    ...(t === 'compare' && { cause: S.cmp, scale: $('cmpScale').value }) }];
+}
+/** Opens a tab with the settings of a link. Whatever the link leaves out goes back to its default. */
+export async function openLink(tab, p) {
+  const ids = [...new Set((p.places || '').split(','))].filter(g => PLACE.has(g)), mine = ++asked, turn = ++opening; if (!ids.length) ids.push('World');
+  await Promise.all(ids.map(load)); if (mine !== asked || turn !== opening) return; // something newer was asked for meanwhile
+  const sets = new Map((p.datasets || '').split('~').map(q => q.split(':')).filter(q => q.length === 2));
+  S.tab = ['time', 'race', 'compare', 'sources'].includes(tab) ? tab : 'time'; S.geos = ids;
+  S.sel = new Map(ids.map(g => { const want = (sets.get(g) || '').split(','), l = want.filter(id => inGeo(g).some(d => d.id === id)); return [g, new Set(l.length || want[0] === 'none' ? l : PLACE.get(g).defaults)]; }));
+  S.rangeTouched = false; autoRange(); const auto = [S.from, S.to]; [S.from, S.to] = years(p, -190000, 2025, auto); S.rangeTouched = S.from !== auto[0] || S.to !== auto[1];
+  for (const [k, v] of [['layout', p.layout], ['merge', p.overlap], ['detail', p.causes || autoDetail(S.tab)], ['measure', p.measure], ['shape', p.chart]]) S[k] = choose($(k), v); S.touched = S.detail !== autoDetail(S.tab);
+  S.abortion = $('abortion').checked = p.abortion !== 'no'; S.hidden = new Set((p.hide || '').split(',').filter(k => cause.has(k) || group.has(k))); toggleTable(p.table === 'yes');
+  choose($('speed'), p.seconds); choose($('cmpScale'), p.scale); S.cmp = cause.has(p.cause) || Object.hasOwn(TOPICS, p.cause || '') ? p.cause : 'violence.war';
+  const y = Number(p.year || NaN); R.t = y >= S.from && y <= S.to ? Math.max(0, Math.min(1, xScale(0, 1)(y))) : 0; update();
+}
 $('tabs').onclick = e => { if (e.target.dataset.tab) location.hash = `death/${e.target.dataset.tab}`; };
 for (const k of ['layout', 'merge', 'detail', 'measure', 'shape']) $(k).onchange = e => { S[k] = e.target.value; if (k === 'detail') { S.hidden.clear(); S.touched = true; } update(); };
 $('abortion').onchange = e => { S.abortion = e.target.checked; update(); };
 $('period').onchange = e => { if (e.target.value) { [S.from, S.to] = e.target.value.split(',').map(Number); S.rangeTouched = true; R.t = 0; update(); } };
 for (const k of ['from', 'to']) $(k).onchange = e => { const y = parseYear(e.target.value); if (y !== null) { const v = Math.max(-190000, Math.min(2025, y)); if (k === 'from' ? v < S.to : v > S.from) { S[k] = v; S.rangeTouched = true; } } R.t = 0; update(); };
 $('cmpCause').onchange = e => { S.cmp = e.target.value; drawCompare(); }; $('cmpScale').onchange = drawCompare;
-$('tableBtn').onclick = () => { const w = $('tableWrap'); w.hidden = !w.hidden; $('tableBtn').textContent = w.hidden ? 'Show table' : 'Hide table'; $('tableBtn').setAttribute('aria-expanded', !w.hidden); if (!w.hidden) drawTable(); };
+function toggleTable(on) { $('tableWrap').hidden = !on; $('tableBtn').textContent = on ? 'Hide table' : 'Show table'; $('tableBtn').setAttribute('aria-expanded', on); }
+$('tableBtn').onclick = () => { toggleTable($('tableWrap').hidden); if (!$('tableWrap').hidden) drawTable(); };
 $('csvBtn').onclick = csv;
 document.addEventListener('click', e => { for (const b of ['dsbox', 'geobox']) if (!$(b).contains(e.target) && document.contains(e.target)) $(b).open = false; });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(update, 150); }); addEventListener('themechange', update); addEventListener('hashchange', () => { if ($('death').hidden) stop(); });
