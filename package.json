@@ -1,6 +1,7 @@
 {
   "name": "data-is-beautiful",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "sources": "node scripts/make-sources.mjs",

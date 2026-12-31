@@ -70,5 +70,7 @@ The Small teams view lists games made by ten people or fewer, or on at most $1M 
 ## Publishing
 Every push to `main` runs the tests and publishes `web/` to GitHub Pages (`.github/workflows/pages.yml`). Raw data is not downloaded there.
 
-## Data licences
+## Licences
+The code is under the [MIT licence](LICENSE). It does not cover the data in `data/` and `web/data/`, or the files in `web/vendor/`.
+
 Each source keeps its own licence, listed in `sources/*.json` and on the site's Data sources pages. Some forbid commercial use: WHO (CC BY-NC-SA 3.0 IGO), the Washington Post and Data Settles It (CC BY-NC-SA 4.0) and the New York Times. Sentences quoted from Wikipedia are CC BY-SA 4.0. The site uses D3 (ISC) and the Schibsted Grotesk font (SIL Open Font License).
